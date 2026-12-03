@@ -1,0 +1,1131 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ড্যাশবোর্ড - bdjob11</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+  :root {
+    --green: #1a9e5f;
+    --green2: #22c872;
+    --dark: #0d1f17;
+    --text: #1a2e24;
+    --muted: #6b8577;
+    --border: #d6ece1;
+    --bg: #edf5f0;
+    --white: #ffffff;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body {
+    font-family: 'Hind Siliguri', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 70px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* TOPBAR */
+  .topbar {
+    background: var(--white);
+    padding: 11px 14px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    position: sticky; top:0; z-index:100;
+  }
+  .logo { font-family:'Poppins',sans-serif; font-size:19px; font-weight:800; color:var(--dark); }
+  .logo span { color:var(--green); }
+  .topbar-right { display:flex; align-items:center; gap:8px; }
+  .notif-btn {
+    width:34px; height:34px; border-radius:10px;
+    border:1.5px solid var(--border); background:var(--white);
+    display:flex; align-items:center; justify-content:center;
+    font-size:16px; cursor:pointer; position:relative;
+  }
+  .notif-dot { width:7px;height:7px;background:#e74c3c;border-radius:50%;position:absolute;top:5px;right:5px;border:1.5px solid white; }
+  .online-badge {
+    background:var(--green); color:white;
+    font-size:11px; font-weight:700;
+    padding:5px 10px; border-radius:50px;
+    display:flex; align-items:center; gap:5px;
+  }
+  .online-dot { width:6px;height:6px;background:#a8ffd1;border-radius:50%;animation:pulse 1.8s infinite; }
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+
+  /* PAGE */
+  .page { padding: 12px 12px 0; }
+
+  /* WELCOME */
+  .welcome-row { display:flex; align-items:center; gap:7px; margin-bottom:10px; }
+  .welcome-text { font-size:17px; font-weight:700; color:var(--dark); }
+
+  /* HERO CARD */
+  .hero-card {
+    background: linear-gradient(135deg, #1db868 0%, #0e8a4a 50%, #1a9e5f 100%);
+    border-radius:18px; padding:14px 14px 12px;
+    margin-bottom:10px; position:relative; overflow:hidden;
+  }
+  .hero-card::before {
+    content:''; position:absolute;
+    width:160px;height:160px;
+    background:rgba(255,255,255,0.07);
+    border-radius:50%; top:-50px; right:-30px;
+  }
+
+  .user-row { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+  .avatar-wrap {
+    width:48px;height:48px;border-radius:12px;
+    background:white; display:flex;align-items:center;justify-content:center;
+    font-size:26px; flex-shrink:0;
+    box-shadow:0 3px 10px rgba(0,0,0,0.15);
+  }
+  .user-name { font-family:'Poppins',sans-serif; font-size:16px;font-weight:700;color:white; }
+  .user-id { font-size:12px;color:rgba(255,255,255,0.75);margin-top:1px; }
+
+  .balance-box {
+    background:rgba(255,255,255,0.15);
+    border-radius:12px; padding:10px 13px 11px;
+    margin-bottom:10px;
+  }
+  .balance-top { display:flex;align-items:center;justify-content:space-between;margin-bottom:4px; }
+  .balance-label { font-size:12px;color:rgba(255,255,255,0.8);font-weight:500; }
+  .eye-btn {
+    background:rgba(255,255,255,0.2);border:none;border-radius:50%;
+    width:26px;height:26px;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;font-size:13px;color:white;
+  }
+  .balance-amount {
+    font-family:'Poppins',sans-serif;
+    font-size:28px;font-weight:800;color:white;letter-spacing:-1px;
+  }
+
+  .action-row { display:grid;grid-template-columns:1fr 1fr;gap:8px; }
+  .action-btn {
+    background:rgba(255,255,255,0.18);
+    border:1.5px solid rgba(255,255,255,0.25);
+    border-radius:10px; padding:10px 8px;
+    color:white; font-family:'Hind Siliguri',sans-serif;
+    font-size:14px;font-weight:700;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:5px;
+    transition:all 0.2s;
+  }
+  .action-btn:hover { background:rgba(255,255,255,0.28); }
+
+  /* STATS */
+  .stats-row { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px; }
+  .stat-card {
+    background:var(--white); border-radius:14px;
+    padding:13px 13px 11px;
+    border:1px solid var(--border);
+  }
+  .stat-card.green-card {
+    background:linear-gradient(135deg,#1db868,#0e8a4a);
+    border:none;
+  }
+  .stat-icon {
+    width:36px;height:36px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:17px;margin-bottom:7px;
+  }
+  .icon-lt { background:#e8f7f0; }
+  .icon-wh { background:rgba(255,255,255,0.2); }
+  .stat-label { font-size:11px;color:var(--muted);font-weight:600;margin-bottom:3px; }
+  .stat-label.w { color:rgba(255,255,255,0.8); }
+  .stat-val { font-family:'Poppins',sans-serif;font-size:20px;font-weight:800;color:var(--dark); }
+  .stat-val.w { color:white; }
+
+  /* SECTION TITLE */
+  .sec-title {
+    display:flex;align-items:center;gap:6px;
+    font-size:15px;font-weight:700;color:var(--dark);
+    margin-bottom:10px;
+  }
+
+  /* QUICK ACTIONS */
+  .quick-grid {
+    display:grid;grid-template-columns:repeat(4,1fr);
+    gap:8px;margin-bottom:16px;
+  }
+  .quick-item { text-align:center;cursor:pointer; }
+  .quick-icon {
+    width:52px;height:52px;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;margin:0 auto 6px;
+    transition:transform 0.2s;
+  }
+  .quick-item:hover .quick-icon { transform:translateY(-2px); }
+  .qi-orange { background:linear-gradient(135deg,#f7971e,#ffd200); }
+  .qi-green  { background:linear-gradient(135deg,#1db868,#22c872); }
+  .qi-blue   { background:linear-gradient(135deg,#0ea5e9,#38bdf8); }
+  .qi-purple { background:linear-gradient(135deg,#8B3FC8,#a855f7); }
+  .quick-label { font-size:12px;font-weight:600;color:var(--text); }
+
+  /* PREMIUM */
+  .premium-grid {
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:10px;margin-bottom:16px;
+  }
+  .prem-card {
+    background:var(--white);border:1px solid var(--border);
+    border-radius:14px;padding:13px 12px;
+    cursor:pointer;position:relative;transition:all 0.2s;
+  }
+  .prem-card:hover { transform:translateY(-2px);box-shadow:0 5px 16px rgba(26,158,95,0.1); }
+  .prem-icon {
+    width:40px;height:40px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;margin-bottom:8px;
+  }
+  .prem-card h4 { font-size:13px;font-weight:700;color:var(--dark); }
+  .prem-card p  { font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4; }
+  .hot-badge {
+    position:absolute;top:8px;right:8px;
+    background:#e74c3c;color:white;
+    font-size:10px;font-weight:700;
+    padding:2px 7px;border-radius:50px;
+  }
+  .new-badge {
+    position:absolute;top:8px;right:8px;
+    background:var(--green);color:white;
+    font-size:10px;font-weight:700;
+    padding:2px 7px;border-radius:50px;
+  }
+
+  /* BOTTOM NAV */
+  .bottom-nav {
+    position:fixed;bottom:0;left:0;right:0;
+    background:white;border-top:1px solid var(--border);
+    display:flex;z-index:200;
+    max-width:480px;margin:0 auto;
+  }
+  .nav-item {
+    flex:1;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    padding:8px 4px 10px;cursor:pointer;gap:3px;
+    text-decoration:none;
+  }
+  .nav-icon { font-size:19px; }
+  .nav-label { font-size:11px;font-weight:600;color:var(--muted); }
+  .nav-item.active .nav-label { color:var(--green); }
+  .nav-dot { width:4px;height:4px;background:var(--green);border-radius:50%; }
+  .hidden{display:none;}
+  /* ══════════════════════════════════════
+   PARTNER SECTION — DARK PREMIUM
+══════════════════════════════════════ */
+.ps2 {
+  background: linear-gradient(160deg, #f8faff 0%, #eef2ff 50%, #f8faff 100%);
+  padding: 32px 0 28px;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid #e0e7ff;
+  border-bottom: 1px solid #e0e7ff;
+}
+
+/* animated bg blobs */
+.ps2-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+  opacity: .22;
+}
+.ps2-blob.b1 {
+  width: 260px; height: 260px;
+  background: #a5b4fc;
+  top: -80px; left: -60px;
+  animation: blobMove 8s ease-in-out infinite alternate;
+}
+.ps2-blob.b2 {
+  width: 200px; height: 200px;
+  background: #c4b5fd;
+  bottom: -60px; right: -40px;
+  animation: blobMove 10s ease-in-out infinite alternate-reverse;
+}
+.ps2-blob.b3 {
+  width: 150px; height: 150px;
+  background: #7dd3fc;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  animation: blobMove 12s ease-in-out infinite alternate;
+}
+@keyframes blobMove {
+  from { transform: translate(0,0) scale(1); }
+  to   { transform: translate(20px,15px) scale(1.15); }
+}
+
+/* ── HEADER ── */
+.ps2-header {
+  text-align: center;
+  padding: 0 20px;
+  margin-bottom: 24px;
+  position: relative; z-index: 1;
+}
+.ps2-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(99,102,241,.10);
+  border: 1px solid rgba(99,102,241,.25);
+  border-radius: 30px;
+  padding: 5px 14px;
+  margin-bottom: 10px;
+}
+.ps2-eyebrow-dot {
+  width: 7px; height: 7px;
+  background: #6366f1;
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(99,102,241,.5); }
+  50%      { box-shadow: 0 0 0 6px rgba(99,102,241,0); }
+}
+.ps2-eyebrow span {
+  font-size: 11px; font-weight: 700;
+  color: #6366f1; letter-spacing: 1px; text-transform: uppercase;
+}
+.ps2-title {
+  font-size: 20px; font-weight: 700;
+  color: #1e293b; line-height: 1.3;
+}
+.ps2-title b { color: #6366f1; }
+.ps2-sub {
+  font-size: 12px; color: #94a3b8;
+  margin-top: 5px;
+}
+
+/* ── TRACK WRAPPER ── */
+.ps2-track-wrap {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+/* fade edges */
+.ps2-track-wrap::before,
+.ps2-track-wrap::after {
+  content: '';
+  position: absolute; top:0; bottom:0; width: 90px; z-index: 2;
+  pointer-events: none;
+}
+.ps2-track-wrap::before {
+  left: 0;
+  background: linear-gradient(90deg, #f8faff, transparent);
+}
+.ps2-track-wrap::after {
+  right: 0;
+  background: linear-gradient(270deg, #f8faff, transparent);
+}
+
+/* tracks */
+.ps2-track {
+  display: flex;
+  width: max-content;
+  padding: 6px 0;
+}
+.ps2-track.row1 { animation: scrollLeft  32s linear infinite; }
+.ps2-track.row2 { animation: scrollRight 28s linear infinite; }
+
+.ps2-track.row1:hover,
+.ps2-track.row2:hover { animation-play-state: paused; }
+
+@keyframes scrollLeft  {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes scrollRight {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+/* ── LOGO PILL ── */
+.ps2-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px 10px 10px;
+  margin: 0 7px;
+  background: #ffffff;
+  border: 1.5px solid #e0e7ff;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all .3s ease;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(99,102,241,.07);
+}
+.ps2-pill::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(99,102,241,.05), transparent);
+  opacity: 0; transition: .3s;
+}
+.ps2-pill:hover {
+  background: #fafaff;
+  border-color: rgba(99,102,241,.45);
+  box-shadow: 0 6px 22px rgba(99,102,241,.15), inset 0 0 20px rgba(99,102,241,.03);
+  transform: scale(1.04);
+}
+.ps2-pill:hover::before { opacity: 1; }
+
+.ps2-pill-icon {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.ps2-pill-name {
+  font-size: 13px; font-weight: 700;
+  color: #1e293b;
+}
+.ps2-pill-tag {
+  font-size: 10px; color: #94a3b8;
+  display: block; margin-top: 1px;
+}
+
+/* icon bg shades — lighter for white bg */
+.pi-blue   { background: #dbeafe; }
+.pi-pink   { background: #fce7f3; }
+.pi-orange { background: #ffedd5; }
+.pi-purple { background: #ede9fe; }
+.pi-green  { background: #dcfce7; }
+.pi-teal   { background: #ccfbf1; }
+.pi-red    { background: #fee2e2; }
+.pi-indigo { background: #e0e7ff; }
+.pi-yellow { background: #fef9c3; }
+.pi-cyan   { background: #cffafe; }
+.pi-rose   { background: #ffe4e6; }
+.pi-lime   { background: #ecfccb; }
+
+/* ── STATS BAR ── */
+.ps2-stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin: 22px 20px 0;
+  background: #fff;
+  border: 1.5px solid #e0e7ff;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative; z-index: 1;
+  box-shadow: 0 2px 14px rgba(99,102,241,.08);
+}
+.ps2-stat {
+  flex: 1;
+  text-align: center;
+  padding: 14px 10px;
+  border-right: 1px solid #e0e7ff;
+  position: relative;
+}
+.ps2-stat:last-child { border-right: none; }
+.ps2-stat-num {
+  font-size: 20px; font-weight: 700;
+  color: #1e293b; line-height: 1;
+  margin-bottom: 4px;
+}
+.ps2-stat-num span { color: #6366f1; }
+.ps2-stat-label {
+  font-size: 10px; color: #94a3b8;
+  font-weight: 500;
+}
+  
+  
+  .yt-watch-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border-radius: 8px;
+  padding: 7px 11px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  flex-shrink: 0;
+}
+.yt-watch-btn:active { transform: scale(0.97); }
+.yt-icon { width: 22px; height: 22px; }
+.yt-label { font-size: 11px; font-weight: 700; color: #111; line-height: 1.3; white-space: nowrap; }
+.yt-label span { display: block; color: #FF0000; font-size: 10px; font-weight: 600; }
+  
+  .live-ticker-card {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 2px solid #fed7aa;
+            padding: 12px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 15px rgba(255, 107, 0, 0.08);
+        }
+        .ticker-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 8px;
+        }
+        .ticker-title-flex {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .live-pulse-dot {
+            width: 9px;
+            height: 9px;
+            background: #ef4444;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 0 rgba(239, 68, 68, 0.4);
+            animation: pulse-animation 1.5s infinite;
+        }
+        @keyframes pulse-animation {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        .ticker-main-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .ticker-sub-badge {
+            font-size: 11px;
+            font-weight: 700;
+            color: #00875a;
+            background: #ecfdf5;
+            padding: 2px 8px;
+            border-radius: 20px;
+            border: 1px solid #a7f3d0;
+        }
+        .ticker-marquee-container {
+            height: 150px;
+            overflow: hidden;
+            position: relative;
+        }
+        .ticker-track {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: absolute;
+            width: 100%;
+            animation: scroll-up 20s linear infinite;
+        }
+        .ticker-track:hover {
+            animation-play-state: paused;
+        }
+        @keyframes scroll-up {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-90%); }
+        }
+        .ticker-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #fff8f5;
+            padding: 8px 10px;
+            border-radius: 12px;
+            border: 1px solid #ffe8df;
+        }
+        .t-user-avatar {
+            width: 36px;
+            height: 36px;
+            background: #ffedd5;
+            color: #ff6b00;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+            border: 1.5px solid #fed7aa;
+        }
+        .ticker-info {
+            flex: 1;
+            overflow: hidden;
+        }
+        .t-name {
+            font-size: 12px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        .t-desc {
+            font-size: 11px;
+            color: #475569;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .t-amt {
+            color: #ef4444;
+            font-weight: 800;
+        }
+        .t-time {
+            font-size: 10px;
+            color: #64748b;
+            font-weight: 600;
+            background: white;
+            padding: 2px 5px;
+            border-radius: 4px;
+            border: 1px solid #e2e8f0;
+            flex-shrink: 0;
+        }
+
+        #livePaymentToast {
+            position: fixed;
+            top: 70px;
+            left: 12px;
+            right: 12px;
+            max-width: 456px;
+            margin: 0 auto;
+            background: #0f172a;
+            color: #ffffff;
+            border: 1px solid #334155;
+            border-left: 5px solid #10b981;
+            border-radius: 14px;
+            padding: 12px 16px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 9999;
+            transform: translateY(-150%);
+            opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+            touch-action: none;
+            cursor: grab;
+        }
+        #livePaymentToast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+  
+
+  </style>
+  
+  <!-- Slick CSS -->
+  <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.css"/>
+  <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick-theme.min.css"/>
+
+  <style>
+    .banner img { width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="logo">bdjob<span>11</span></div>
+  <div class="topbar-right">
+    <div class="notif-btn">🔔<span class="notif-dot"></span></div>
+    <div class="online-badge"><span class="online-dot"></span> অনলাইন</div>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- WELCOME -->
+  <div class="welcome-row">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 11V7a2 2 0 014 0v4M7 11a2 2 0 00-2 2v1a6 6 0 006 6h0a6 6 0 006-6v-5a2 2 0 00-4 0v-1M7 11h8" stroke="#f7971e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="welcome-text">আবার-স্বাগতম</span>
+  </div>
+
+  <!-- HERO CARD -->
+  <div class="hero-card">
+    <div class="user-row">
+      <div class="avatar-wrap">🧑‍💻</div>
+      <div>
+        <div class="user-name">sakibbinsalam</div>
+        <div class="user-id">আইডি: 558</div>
+      </div>
+      
+      
+  <!--    <a class="yt-watch-btn" href="https://yo" target="_blank" rel="noopener">
+  <svg class="yt-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+    <rect width="48" height="48" rx="10" fill="#FF0000"/>
+    <path d="M34.5 23.134a1 1 0 0 1 0 1.732l-14 8.083A1 1 0 0 1 19 32.083V15.917a1 1 0 0 1 1.5-.866l14 8.083Z" fill="white"/>
+  </svg>
+  <div class="yt-label">
+    কিভাবে কাজ করবেন
+    <span>▶ ভিডিও দেখুন</span>
+  </div>
+</a> -->
+      
+      
+      
+    </div>
+    <div class="balance-box">
+      <div class="balance-top">
+        <span class="balance-label">বর্তমান ব্যালেন্স</span>
+        <button class="eye-btn" onclick="toggleBal()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="white" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="white" stroke-width="2"/></svg>
+    </button>
+      </div>
+      <div class="balance-amount" id="bal">৳200</div>
+    </div>
+    <div class="action-row">
+      <button class="action-btn" onclick="location.href='https://bdjob11.com/user/deposit'">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>
+        ডিপোজিট
+      </button>
+      <button class="action-btn" onclick="location.href='/user/withdraw'">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3v12M12 15l-4-4M12 15l4-4" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v1a3 3 0 003 3h10a3 3 0 003-3v-1" stroke="white" stroke-width="2.2" stroke-linecap="round"/></svg>
+        উত্তোলন
+      </button>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon icon-lt">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="9" stroke="#1a9e5f" stroke-width="2"/>
+          <path d="M12 7v1m0 8v1M9.5 9.5C9.5 8.672 10.172 8 11 8h2a1.5 1.5 0 010 3h-2a1.5 1.5 0 000 3h2a1.5 1.5 0 010 3h-2C9.672 17 9 16.328 9 15.5" stroke="#1a9e5f" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="stat-label">মোট উপার্জন</div>
+      <div class="stat-val">৳0.00</div>
+    </div>
+    <div class="stat-card green-card">
+      <div class="stat-icon icon-wh">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2v13M12 15l-4-4M12 15l4-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M4 17v1a3 3 0 003 3h10a3 3 0 003-3v-1" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="stat-label w">মোট উত্তোলন</div>
+      <div class="stat-val w">৳0.00</div>
+    </div>
+  </div>
+
+  <!-- QUICK ACTIONS -->
+  <div class="sec-title">⚡ দ্রত কার্যক্রম</div>
+  <div class="quick-grid">
+    <div class="quick-item" onclick="window.location.href='/user/ptc'">
+      <div class="quick-icon qi-orange">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 11l3 3L22 4" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="quick-label">কাজ</div>
+    </div>
+    <div class="quick-item" onclick="window.location.href='https://bdjob11.com/user/deposit'">
+      <div class="quick-icon qi-green">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="6" width="20" height="14" rx="2" stroke="white" stroke-width="2.2"/>
+          <path d="M2 10h20" stroke="white" stroke-width="2.2"/>
+          <path d="M6 14h4" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="quick-label">ডিপোজিট</div>
+    </div>
+    <div class="quick-item" onclick="window.location.href='/user/withdraw'">
+      <div class="quick-icon qi-blue">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2v13M12 15l-4-4M12 15l4-4" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M4 17v1a3 3 0 003 3h10a3 3 0 003-3v-1" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="quick-label">উত্তোলন</div>
+    </div>
+    <div class="quick-item" onclick="window.location.href='/user/certificate'">
+      <div class="quick-icon qi-purple">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="4" width="18" height="16" rx="2" stroke="white" stroke-width="2.2"/>
+          <circle cx="9" cy="10" r="2" stroke="white" stroke-width="2"/>
+          <path d="M6 17c0-1.657 1.343-3 3-3s3 1.343 3 3" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          <path d="M15 9h3M15 13h2" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="quick-label">সার্টিফিকেট</div>
+    </div>
+  </div>
+
+  <!-- PREMIUM -->
+  <div class="sec-title">⊞ প্রিমিয়াম ফিচার</div>
+  <div class="premium-grid">
+    <div class="prem-card" onclick="window.location.href='/plans'">
+      <span class="hot-badge">হট</span>
+      <div class="prem-icon" style="background:linear-gradient(135deg,#e8f7f0,#c5eeda)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="2" stroke="#1a9e5f" stroke-width="2"/><path d="M2 10h20" stroke="#1a9e5f" stroke-width="2"/><path d="M6 14h4" stroke="#1a9e5f" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <h4>
+        প্যাকেজ
+      </h4>
+      <p>দেখুন ও আয় করুন</p>
+    </div>
+    <div class="prem-card" onclick="window.location.href='/user/ptc'">
+      <span class="new-badge">নতুন</span>
+      <div class="prem-icon" style="background:linear-gradient(135deg,#e0f0ff,#b8d9ff)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#0ea5e9" stroke-width="2"/><path d="M12 7v5l3 3" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h4>ডেইলি টাস্ক</h4>
+      <p>প্রতিদিন বোনাস নিন</p>
+    </div>
+    <div class="prem-card hidden">
+      <div class="prem-icon" style="background:linear-gradient(135deg,#f5f0ff,#d8b8ff)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2" stroke="#8B3FC8" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="7" r="4" stroke="#8B3FC8" stroke-width="2"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="#8B3FC8" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <h4>রেফারেল</h4>
+      <p>বন্ধু আনুন আয় করুন</p>
+    </div>
+    <div class="prem-card hidden">
+      <div class="prem-icon" style="background:linear-gradient(135deg,#fff4e0,#ffd89b)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#f7971e" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke="#f7971e" stroke-width="2"/><circle cx="12" cy="12" r="1.5" fill="#f7971e"/></svg>
+      </div>
+      <h4>স্পেশাল অফার</h4>
+      <p>বাড়তি বোনাস পান</p>
+    </div>
+  </div>
+  
+  <div class="banner">
+      <div><img src="/img/smartlab/sm1.jpg"></div>
+      <div><img src="/img/smartlab/sm2.jpg"></div>
+      <div><img src="/img/smartlab/sm3.jpg"></div>
+      <div><img src="/img/smartlab/sm4.jpg"></div>
+      <div><img src="/img/smartlab/sm5.jpg"></div>
+
+    </div>
+  
+  <br/>
+  <br/>
+  
+    <div class="live-ticker-card">
+        <div class="ticker-header">
+            <div class="ticker-title-flex">
+                <span class="live-pulse-dot"></span>
+                <span class="ticker-main-title">লাইভ পেমেন্ট আপডেট</span>
+            </div>
+            <span class="ticker-sub-badge">অটো পে সচল ✅</span>
+        </div>
+        
+        <div class="ticker-marquee-container">
+            <div class="ticker-track">
+                <div class="ticker-item"><div class="t-user-avatar"><i class="fa-solid fa-user"></i></div><div class="ticker-info"><div class="t-name">আরিফ হোসেন (ঢাকা)</div><div class="t-desc">সফলভাবে <b class="t-amt">৳৫,০০০</b> বিকাশ ক্যাশআউট নিয়েছেন!</div></div><span class="t-time">1 min ago</span></div>
+                <div class="ticker-item"><div class="t-user-avatar"><i class="fa-solid fa-user"></i></div><div class="ticker-info"><div class="t-name">নুসরাত জাহান (সিলেট)</div><div class="t-desc">সফলভাবে <b class="t-amt">৳৩,৫০০</b> নগদ পেমেন্ট পেয়েছেন!</div></div><span class="t-time">2 mins ago</span></div>
+                <div class="ticker-item"><div class="t-user-avatar"><i class="fa-solid fa-user"></i></div><div class="ticker-info"><div class="t-name">রাশেদুল ইসলাম (চট্টগ্রাম)</div><div class="t-desc">সফলভাবে <b class="t-amt">৳১০,০০০</b> ভিআইপি প্রফিট তুললেন!</div></div><span class="t-time">3 mins ago</span></div>
+                <div class="ticker-item"><div class="t-user-avatar"><i class="fa-solid fa-user"></i></div><div class="ticker-info"><div class="t-name">ফরহাদ আলম (রাজশাহী)</div><div class="t-desc">সফলভাবে <b class="t-amt">৳২,৫০০</b> বিকাশ ক্যাশআউট নিয়েছেন!</div></div><span class="t-time">4 mins ago</span></div>
+                <div class="ticker-item"><div class="t-user-avatar"><i class="fa-solid fa-user"></i></div><div class="ticker-info"><div class="t-name">শরিফুল ইসলাম (খুলনা)</div><div class="t-desc">সফলভাবে <b class="t-amt">৳৪,২০০</b> রকেট পেমেন্ট পেলেন!</div></div><span class="t-time">5 mins ago</span></div>
+            </div>
+        </div>
+    </div>
+    
+    
+<!-- ════════════════════════════════════════
+     COPY THIS SECTION INTO YOUR PAGE
+════════════════════════════════════════ -->
+<section class="ps2">
+
+  <!-- bg blobs -->
+  <div class="ps2-blob b1"></div>
+  <div class="ps2-blob b2"></div>
+  <div class="ps2-blob b3"></div>
+
+  <!-- Header -->
+  <div class="ps2-header">
+    <div class="ps2-eyebrow">
+      <div class="ps2-eyebrow-dot"></div>
+      <span>Official Partners</span>
+    </div>
+    <div class="ps2-title">আমাদের <b>বিশ্বস্ত পার্টনার</b></div>
+    <div class="ps2-sub">এই প্রতিষ্ঠানগুলো আমাদের সাথে যুক্ত</div>
+  </div>
+
+  <!-- Row 1 — scrolls LEFT -->
+  <div class="ps2-track-wrap">
+    <div class="ps2-track row1">
+
+      <!-- set 1 -->
+      <div class="ps2-pill">
+        <div class="ps2-pill-icon pi-pink">💳</div>
+        <div><div class="ps2-pill-name">Grameenphone</div><span class="ps2-pill-tag">Mobile & Telecom</span></div>
+      </div>
+      <div class="ps2-pill">
+        <div class="ps2-pill-icon pi-orange">📱</div>
+        <div><div class="ps2-pill-name">Robi</div><span class="ps2-pill-tag">Mobile & Telecom</span></div>
+      </div>
+      <div class="ps2-pill">
+        <div class="ps2-pill-icon pi-purple">🚀</div>
+        <div><div class="ps2-pill-name">Banglalink</div><span class="ps2-pill-tag">Mobile & Telecom</span></div>
+      </div>
+      <div class="ps2-pill">
+        <div class="ps2-pill-icon pi-blue">🏦</div>
+        <div><div class="ps2-pill-name">Teletalk</div><span class="ps2-pill-tag">Mobile & Telecom</span></div>
+      </div>
+      <div class="ps2-pill">
+        <div class="ps2-pill-icon pi-green">🏪</div>
+        <div><div class="ps2-pill-name">Airtel Bangladesh</div><span class="ps2-pill-tag">Mobile & Telecom</span></div>
+      </div>
+      <div class="ps2-pill">
+        <div class="ps2-pill-icon pi-teal">💹</div>
+        <div><div class="ps2-pill-name">Banglalink</div><span class="ps2-pill-tag">Mobile & Telecom</span></div>
+      </div>
+
+      <!-- set 2 duplicate -->
+      <div class="ps2-pill">
+        <div class="ps2-pill-icon pi-pink">💳</div>
+        <div><div class="ps2-pill-name">Teletalk</div><span class="ps2-pill-tag">Mobile Banking</span></div>
+      </div>
+      <div class="ps2-pill">
+        <div class="ps2-pill-icon pi-orange">📱</div>
+        <div><div class="ps2-pill-name">Teletalk</div><span class="ps2-pill-tag">Digital Wallet</span></div>
+      </div>
+      <div class="ps2-pill">
+        <div class="ps2-pill-icon pi-purple">🚀</div>
+        <div><div class="ps2-pill-name">Banglalink</div><span class="ps2-pill-tag">DBBL Mobile</span></div>
+      </div>
+      <div class="ps2-pill">
+        <div class="ps2-pill-icon pi-blue">🏦</div>
+        <div><div class="ps2-pill-name">Robi</div><span class="ps2-pill-tag">Bank</span></div>
+      </div>
+      <div class="ps2-pill">
+        <div class="ps2-pill-icon pi-green">🏪</div>
+        <div><div class="ps2-pill-name">Grameenphone</div><span class="ps2-pill-tag">Banking</span></div>
+      </div>
+      <div class="ps2-pill">
+        <div class="ps2-pill-icon pi-teal">💹</div>
+        <div><div class="ps2-pill-name">Airtel Bangladesh</div><span class="ps2-pill-tag">Banking</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Row 2 — scrolls RIGHT (opposite) -->
+  <div class="ps2-track-wrap">
+    <div class="ps2-track row2">
+
+      <!-- set 1 -->
+      <div class="ps2-pill">
+        <div class="ps2-pill-icon pi-red">🔴</div>
+        <div><div class="ps2-pill-name">Pathao</div><span class="ps2-pill-tag">Digital Payment</span></div>
+      </div>
+      <div class="ps2-pill">
+        <div class="ps2-pill-icon pi-indigo">🌐</div>
+        <div><div class="ps2-pill-name">Shajgoj</div><span class="ps2-pill-tag">Mobile Money</span></div>
+      </div>
+      <div class="ps2-pill">
+        <div class="ps2-pill-icon pi-yellow">⚡</div>
+        <div><div class="ps2-pill-name">Daraz</div><span class="ps2-pill-tag">Fintech</span></div>
+      </div>
+      <div class="ps2-pill">
+        <div class="ps2-pill-icon pi-cyan">💎</div>
+        <div><div class="ps2-pill-name">Daraz</div><span class="ps2-pill-tag">E-Wallet</span></div>
+      </div>
+      <div class="ps2-pill">
+        <div class="ps2-pill-icon pi-rose">🏅</div>
+        <div><div class="ps2-pill-name">BongoBD</div><span class="ps2-pill-tag">Payment</span></div>
+      </div>
+      <div class="ps2-pill">
+        <div class="ps2-pill-icon pi-lime">💰</div>
+        <div><div class="ps2-pill-name">Chorki</div><span class="ps2-pill-tag">Digital Finance</span></div>
+      </div>
+
+      <!-- set 2 duplicate -->
+      <div class="ps2-pill">
+        <div class="ps2-pill-icon pi-red">🔴</div>
+        <div><div class="ps2-pill-name">Bioscope</div><span class="ps2-pill-tag">Digital Payment</span></div>
+      </div>
+      <div class="ps2-pill">
+        <div class="ps2-pill-icon pi-indigo">🌐</div>
+        <div><div class="ps2-pill-name">Bioscope</div><span class="ps2-pill-tag">Mobile Money</span></div>
+      </div>
+      <div class="ps2-pill">
+        <div class="ps2-pill-icon pi-yellow">⚡</div>
+        <div><div class="ps2-pill-name">Pathao</div><span class="ps2-pill-tag">Fintech</span></div>
+      </div>
+      <div class="ps2-pill">
+        <div class="ps2-pill-icon pi-cyan">💎</div>
+        <div><div class="ps2-pill-name">Chorki</div><span class="ps2-pill-tag">E-Wallet</span></div>
+      </div>
+      <div class="ps2-pill">
+        <div class="ps2-pill-icon pi-rose">🏅</div>
+        <div><div class="ps2-pill-name">Shajgoj</div><span class="ps2-pill-tag">Payment</span></div>
+      </div>
+      <div class="ps2-pill">
+        <div class="ps2-pill-icon pi-lime">💰</div>
+        <div><div class="ps2-pill-name">Daraz</div><span class="ps2-pill-tag">Digital Finance</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Stats bar -->
+  <div class="ps2-stats">
+    <div class="ps2-stat">
+      <div class="ps2-stat-num">১২<span>+</span></div>
+      <div class="ps2-stat-label">পার্টনার</div>
+    </div>
+    <div class="ps2-stat">
+      <div class="ps2-stat-num">১০০<span>%</span></div>
+      <div class="ps2-stat-label">বিশ্বস্ত</div>
+    </div>
+    <div class="ps2-stat">
+      <div class="ps2-stat-num">২৪<span>/৭</span></div>
+      <div class="ps2-stat-label">সক্রিয়</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <a class="nav-item active" href="/user/dashboard">
+    <span class="nav-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 12L12 3l9 9" stroke="#1a9e5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 21V12h6v9" stroke="#1a9e5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10v11h14V10" stroke="#1a9e5f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="nav-label" style="color:var(--green)">হোম</span>
+    <span class="nav-dot"></span>
+  </a>
+  <a class="nav-item" href="/user/ptc">
+    <span class="nav-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 11l3 3L22 4" stroke="#6b8577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke="#6b8577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="nav-label">কাজ</span>
+  </a>
+  <a class="nav-item" href="/user/certificate">
+    <span class="nav-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2" stroke="#6b8577" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="7" r="4" stroke="#6b8577" stroke-width="2"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="#6b8577" stroke-width="2" stroke-linecap="round"/></svg></span>
+    <span class="nav-label">সার্টিফিকেট</span>
+  </a>
+  <a class="nav-item" href="/user/profile-setting">
+    <span class="nav-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#6b8577" stroke-width="2"/><path d="M4 20c0-4 3.582-7 8-7s8 3 8 7" stroke="#6b8577" stroke-width="2" stroke-linecap="round"/></svg></span>
+    <span class="nav-label">প্রোফাইল</span>
+  </a>
+</div>
+
+<script>
+  var show = true;
+  var balance = "200.00";
+  function toggleBal() {
+    show = !show;
+    document.getElementById('bal').textContent = show ? '৳'+balance : '৳••••••';
+  }
+</script>
+
+<!-- WHATSAPP HELPLINE FAB -->
+<div class="wa-fab" onclick="openWA()">
+  <div class="wa-rings">
+    <div class="wa-ring r1"></div>
+    <div class="wa-ring r2"></div>
+    <div class="wa-ring r3"></div>
+  </div>
+  <div class="wa-btn">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12.004 2C6.477 2 2 6.477 2 12.004c0 1.773.465 3.483 1.348 4.988L2 22l5.134-1.333A9.956 9.956 0 0012.004 22C17.53 22 22 17.523 22 12.004 22 6.477 17.53 2 12.004 2zm0 18.18a8.168 8.168 0 01-4.168-1.145l-.299-.177-3.049.792.815-2.967-.194-.305A8.153 8.153 0 013.82 12.004c0-4.516 3.671-8.187 8.184-8.187 4.515 0 8.186 3.671 8.186 8.187 0 4.514-3.671 8.176-8.186 8.176z"/>
+    </svg>
+  </div>
+  <div class="wa-tooltip">হেল্পলাইন</div>
+</div>
+
+<style>
+  .wa-fab {
+    position: fixed;
+    bottom: 90px;
+    right: 16px;
+    z-index: 999;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Pulse rings */
+  .wa-rings { position: absolute; }
+  .wa-ring {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(37, 211, 102, 0.25);
+    transform: translate(-50%, -50%);
+    top: 50%; left: 50%;
+    animation: waRing 2.5s ease-out infinite;
+  }
+  .r1 { width: 56px; height: 56px; animation-delay: 0s; }
+  .r2 { width: 70px; height: 70px; animation-delay: 0.5s; }
+  .r3 { width: 84px; height: 84px; animation-delay: 1s; }
+
+  @keyframes waRing {
+    0%   { transform: translate(-50%,-50%) scale(0.5); opacity: 0.8; }
+    100% { transform: translate(-50%,-50%) scale(1.4); opacity: 0; }
+  }
+
+  .wa-btn {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, #25d366, #128c3e);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.5);
+    position: relative; z-index: 2;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: waBounce 3s ease-in-out infinite;
+  }
+  .wa-fab:hover .wa-btn {
+    transform: scale(1.1);
+    box-shadow: 0 10px 32px rgba(37,211,102,0.6);
+  }
+
+  @keyframes waBounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-5px); }
+  }
+
+  /* Tooltip label */
+  .wa-tooltip {
+    position: absolute;
+    right: 60px;
+    background: #128c3e;
+    color: white;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    animation: tooltipPulse 3s ease-in-out infinite;
+  }
+  .wa-tooltip::after {
+    content: '';
+    position: absolute;
+    right: -6px; top: 50%;
+    transform: translateY(-50%);
+    border: 6px solid transparent;
+    border-left-color: #128c3e;
+    border-right: 0;
+  }
+
+  @keyframes tooltipPulse {
+    0%, 100% { opacity: 1; transform: translateX(0); }
+    50%       { opacity: 0.85; transform: translateX(-3px); }
+  }
+</style>
+  
+   <!-- jQuery -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+  <!-- Slick JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js"></script>
+
+  <script>
+    $(document).ready(function(){
+      $('.banner').slick({
+        autoplay: true,
+        infinite: true,
+        dots: false,
+        arrows: false,
+        speed: 1000
+      });
+    });
+  </script>
+
+<script>
+  function openWA() {
+    let number = "+8801851307140";
+    window.open(`https://wa.me/${number}?text=হেল্পলাইন%20থেকে%20যোগাযোগ`, '_blank');
+  }
+</script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"3c017f4b1706426780d18fcd5a44abc8","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
